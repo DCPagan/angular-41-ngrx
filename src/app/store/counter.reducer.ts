@@ -1,5 +1,5 @@
-import { Action, createReducer, on } from '@ngrx/store';
-import { decrement, increment } from './counter.actions';
+import { createReducer, on } from '@ngrx/store';
+import { decrement, increment, init, set } from './counter.actions';
 
 // import {
 //   INCREMENT, type CounterAction, type IncrementAction
@@ -12,7 +12,10 @@ export const counterReducer = createReducer(
   on(increment,
     (state: bigint, action: { value: bigint }) => state + action.value),
   on(decrement,
-    (state: bigint, action: { value: bigint }) => state - action.value));
+    (state: bigint, action: { value: bigint }) => state - action.value),
+  on(set,
+    (_state: bigint, action: { value: bigint }) => action.value),
+);
 
 // export function counterReducer(
 //   state: bigint = initialState, action: CounterAction | Action
